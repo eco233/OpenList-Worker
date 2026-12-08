@@ -1,5 +1,4 @@
 name: Sync Fork
-run-name: Sync Fork
 on:
   schedule:
     - cron: '0 0 * * *'
@@ -15,6 +14,5 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           DEFAULT_BRANCH=$(gh api "repos/${{ github.repository }}" --jq '.default_branch')
-          echo "正在同步 ${DEFAULT_BRANCH} ..."
           gh api -X POST "repos/${{ github.repository }}/merge-upstream" \
             -f branch="${DEFAULT_BRANCH}"
